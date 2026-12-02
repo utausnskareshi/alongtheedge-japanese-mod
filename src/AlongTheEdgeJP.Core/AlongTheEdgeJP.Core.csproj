@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AlongTheEdgeJP.Core</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!--
+    Patch payload, embedded so the patcher works as a single exe.
+    Only our own files are embedded: the Japanese translation (keys + Japanese text),
+    the locale config and OFL-licensed fonts. No original game file is ever embedded.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\translation\ja-JP.strings" LogicalName="Payload/ja-JP.strings" />
+    <EmbeddedResource Include="..\..\payload\config.json" LogicalName="Payload/config.json" />
+    <EmbeddedResource Include="..\..\fonts\MPLUSRounded1c-Regular.ttf" LogicalName="Payload/fonts/MPLUSRounded1c-Regular.ttf" />
+    <EmbeddedResource Include="..\..\fonts\MPLUSRounded1c-Bold.ttf" LogicalName="Payload/fonts/MPLUSRounded1c-Bold.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AlongTheEdgeJP.Tests" />
+  </ItemGroup>
+
+</Project>

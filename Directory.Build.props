@@ -1,0 +1,34 @@
+<Project>
+  <PropertyGroup>
+    <!-- Version of the patcher AND the bundled translation. Bump for every release. -->
+    <Version>1.0.0</Version>
+    <Authors>歌うＬＩＮＥ彼氏</Authors>
+    <Company>歌うＬＩＮＥ彼氏</Company>
+    <Product>Along the Edge 日本語化パッチ（非公式）</Product>
+    <Copyright>Copyright (c) 2026 歌うＬＩＮＥ彼氏</Copyright>
+    <Description>Unofficial Japanese fan translation patcher for Along the Edge (Nova-box). Not affiliated with Nova-box.</Description>
+
+    <!-- The GitHub repository: the patcher shows a link to it (配布ページ), and README.txt of the release zip names it. -->
+    <RepositoryUrl>https://github.com/utausnskareshi/alongtheedge-japanese-mod</RepositoryUrl>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!--
+    Release builds of every project, whichever command builds them first (test, run or publish): source and symbol paths
+    are mapped to /_/, so no path of the building machine (with the user name in it) ends up in the binaries, and the
+    same commit gives the same binaries in any folder. ContinuousIntegrationBuild maps the git repository; the PathMap
+    also covers a build outside a git checkout (e.g. from a source zip), where no repository is known.
+    No Source Link either: the symbols are not distributed, and the URL it takes from git's origin would change the id of
+    the symbols that the dlls in the exe carry (a clone without origin, or of another owner, would give another exe).
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+</Project>

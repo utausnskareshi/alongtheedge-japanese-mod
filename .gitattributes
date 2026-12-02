@@ -1,0 +1,31 @@
+* text=auto
+
+# Every text file gets fixed line endings here, so that any checkout (whatever core.autocrlf says) has the same bytes and
+# builds the same exe; build-release.ps1 stops when a file in the working tree has other line endings.
+
+# The game reads .strings files as UTF-8 with LF line endings.
+*.strings text eol=lf
+*.json    text eol=lf
+*.md      text eol=lf
+*.cs      text eol=crlf
+*.csproj  text eol=crlf
+*.sln     text eol=crlf
+*.ps1     text eol=crlf
+
+# MSBuild and Windows files, like the sources (app.manifest goes into the exe as it is).
+*.props    text eol=crlf
+*.manifest text eol=crlf
+
+# Git's own files.
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+
+# Plain text files (licenses, README-dist) are read in Notepad; fixed line endings keep the release zip the same on
+# every checkout (build-release.ps1 also writes them with CRLF).
+*.txt     text eol=crlf
+LICENSE   text eol=crlf
+
+*.ttf binary
+*.otf binary
+*.ico binary
+*.png binary

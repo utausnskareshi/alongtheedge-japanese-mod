@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+*.user
+*.suo
+.vs/
+.vscode/
+TestResults/
+
+# Local working folder, never published.
+# It may contain text from YOUR OWN game installation (the original English), which belongs to Nova-box.
+work/
+
+# OS files
+.DS_Store
+Thumbs.db

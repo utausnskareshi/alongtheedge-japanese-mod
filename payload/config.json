@@ -1,0 +1,11 @@
+{
+    "DisplayName": "日本語",
+    "Locale": "ja-JP",
+    "Fonts":
+    [
+        {"Identifier": "default", "Filename": "MPLUSRounded1c-Regular.ttf", "Scale": 1},
+        {"Identifier": "bold", "Filename": "MPLUSRounded1c-Bold.ttf", "Scale": 1},
+        {"Identifier": "bubble", "Filename": "MPLUSRounded1c-Regular.ttf", "Scale": 1},
+        {"Identifier": "choice", "Filename": "MPLUSRounded1c-Bold.ttf", "Scale": 1}
+    ]
+}
